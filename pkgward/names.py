@@ -68,15 +68,19 @@ def parse_package_json(text: str) -> list[Dependency]:
     return deps
 
 
-_PIP_CMD = re.compile(r"\b(?:pip3?|python3?\s+-m\s+pip|uv\s+pip|poetry|pipenv)\s+(?:install|add)\s+([^\n`;&|]+)", re.I)
-_NPM_CMD = re.compile(r"\b(?:npm\s+(?:install|i|add)|yarn\s+add|pnpm\s+(?:add|install|i)|bun\s+add)\s+([^\n`;&|]+)", re.I)
+# Commands must start a line (optionally after a shell prompt) or an inline-code span, so prose such as
+# "you can pip install it and then run" is not mistaken for package names.
+_CMD_START = r"(?:^|`|[$!%>])[ \t]*"
+_PIP_CMD = re.compile(_CMD_START + r"(?:pip3?|python3?\s+-m\s+pip|py\s+-m\s+pip|uv\s+pip|uv|poetry|pipenv)\s+(?:install|add)[ \t]+([^\n`;&|#]+)", re.I | re.M)
+_NPM_CMD = re.compile(_CMD_START + r"(?:npm\s+(?:install|i|add)|yarn\s+add|pnpm\s+(?:add|install|i)|bun\s+add)[ \t]+([^\n`;&|#]+)", re.I | re.M)
+_FILE_SUFFIX = re.compile(r"\.(txt|whl|gz|zip|toml|cfg|py|json|lock)$", re.I)
 
 
 def _tokens(arg_str: str) -> list[str]:
     out = []
     for tok in arg_str.split():
         tok = tok.strip().strip("'\"`,")
-        if not tok or tok.startswith("-") or "://" in tok or tok.startswith((".", "/")):
+        if not tok or tok.startswith(("-", "<", "[")) or "://" in tok or tok.startswith((".", "/")) or _FILE_SUFFIX.search(tok):
             continue
         out.append(tok)
     return out
