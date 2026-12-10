@@ -7,7 +7,7 @@ name = "pkgward"
 version = "0.1.0"
 description = "Predict, watch and block AI-hallucinated package names before attackers weaponise them (slopsquatting defence)."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Shashank Mahato" }]
 dependencies = [
@@ -32,3 +32,7 @@ pkgward = ["data/*.json", "web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.vercel]
+# Vercel deployment: serve the FastAPI app (API + web UI)
+entrypoint = "pkgward.api:app"
