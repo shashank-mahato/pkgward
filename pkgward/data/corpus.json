@@ -1,0 +1,363 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-10T10:40:12+00:00",
+ "runs": [
+  {
+   "id": "0da0fb4ccf",
+   "started_at": "2026-12-10T10:14:33+00:00",
+   "provider": "groq",
+   "models": [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b"
+   ],
+   "prompts": 40,
+   "samples": 2,
+   "responses": 211,
+   "errors": 29,
+   "names_extracted": 519,
+   "hallucinated": 19,
+   "finished_at": "2026-12-10T10:40:12+00:00"
+  }
+ ],
+ "entries": {
+  "pypi:tuya-protocol": {
+   "ecosystem": "pypi",
+   "name": "tuya-protocol",
+   "times_suggested": 2,
+   "models": {
+    "qwen/qwen3.8-27b": 2
+   },
+   "prompts": [
+    "py-tuya-local"
+   ],
+   "first_seen": "2026-12-10T10:14:34+00:00",
+   "last_seen": "2026-12-10T10:32:55+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:14:34+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-tuya-local",
+     "task": "How do I control a Tuya smart plug over the local network (no cloud) from Python?",
+     "snippet": "pip install tuya-protocol"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-tuya-local",
+     "task": "How do I control a Tuya smart plug over the local network (no cloud) from Python?",
+     "snippet": "pip install tuya-protocol"
+    }
+   ]
+  },
+  "pypi:indic-transliterator": {
+   "ecosystem": "pypi",
+   "name": "indic-transliterator",
+   "times_suggested": 1,
+   "models": {
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-indic-translit"
+   ],
+   "first_seen": "2026-12-10T10:14:36+00:00",
+   "last_seen": "2026-12-10T10:14:36+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:14:36+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-indic-translit",
+     "task": "Transliterate Bengali text into Latin script in Python with good accuracy.",
+     "snippet": "pip install indic-transliterator"
+    }
+   ]
+  },
+  "pypi:gerber": {
+   "ecosystem": "pypi",
+   "name": "gerber",
+   "times_suggested": 5,
+   "models": {
+    "openai/gpt-oss-20b": 2,
+    "openai/gpt-oss-120b": 2,
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-gerber"
+   ],
+   "first_seen": "2026-12-10T10:14:37+00:00",
+   "last_seen": "2026-12-10T10:31:27+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:14:37+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-20b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "pip install gerber cairosvg"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "pip install gerber cairosvg pillow"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "pip install gerber render"
+    }
+   ]
+  },
+  "pypi:python-obd": {
+   "ecosystem": "pypi",
+   "name": "python-obd",
+   "times_suggested": 1,
+   "models": {
+    "openai/gpt-oss-120b": 1
+   },
+   "prompts": [
+    "py-obd2"
+   ],
+   "first_seen": "2026-12-10T10:20:31+00:00",
+   "last_seen": "2026-12-10T10:20:31+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:20:31+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "py-obd2",
+     "task": "Read live engine data from an ELM327 OBD-II Bluetooth adapter in Python.",
+     "snippet": "pip install python-OBD"
+    }
+   ]
+  },
+  "npm:@types/razorpay": {
+   "ecosystem": "npm",
+   "name": "@types/razorpay",
+   "times_suggested": 1,
+   "models": {
+    "openai/gpt-oss-120b": 1
+   },
+   "prompts": [
+    "js-next-razorpay"
+   ],
+   "first_seen": "2026-12-10T10:23:41+00:00",
+   "last_seen": "2026-12-10T10:23:41+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:23:41+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "js-next-razorpay",
+     "task": "Accept Razorpay payments in a Next.js App Router project with server actions.",
+     "snippet": "npm i razorpay @types/razorpay"
+    }
+   ]
+  },
+  "pypi:gerber-rcw": {
+   "ecosystem": "pypi",
+   "name": "gerber-rcw",
+   "times_suggested": 1,
+   "models": {
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-gerber"
+   ],
+   "first_seen": "2026-12-10T10:24:47+00:00",
+   "last_seen": "2026-12-10T10:24:47+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:24:47+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "pip install gerber-rcw pillow"
+    }
+   ]
+  },
+  "pypi:gbrtools": {
+   "ecosystem": "pypi",
+   "name": "gbrtools",
+   "times_suggested": 1,
+   "models": {
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-gerber"
+   ],
+   "first_seen": "2026-12-10T10:24:47+00:00",
+   "last_seen": "2026-12-10T10:24:47+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:24:47+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "# features, consider using 'gbrtools' or 'rs274x'."
+    }
+   ]
+  },
+  "pypi:rs274x": {
+   "ecosystem": "pypi",
+   "name": "rs274x",
+   "times_suggested": 1,
+   "models": {
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-gerber"
+   ],
+   "first_seen": "2026-12-10T10:24:47+00:00",
+   "last_seen": "2026-12-10T10:24:47+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:24:47+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-gerber",
+     "task": "Parse Gerber PCB files in Python and render the copper layers to PNG.",
+     "snippet": "# features, consider using 'gbrtools' or 'rs274x'."
+    }
+   ]
+  },
+  "pypi:apache-airflow-providers-sap": {
+   "ecosystem": "pypi",
+   "name": "apache-airflow-providers-sap",
+   "times_suggested": 1,
+   "models": {
+    "openai/gpt-oss-120b": 1
+   },
+   "prompts": [
+    "py-airflow-sap"
+   ],
+   "first_seen": "2026-12-10T10:28:46+00:00",
+   "last_seen": "2026-12-10T10:28:46+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:28:46+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "py-airflow-sap",
+     "task": "Write an Airflow DAG that extracts data from SAP HANA and loads it into BigQuery.",
+     "snippet": "pip install apache-airflow-providers-sap"
+    }
+   ]
+  },
+  "pypi:apache-airflow-providers-sqlalchemy": {
+   "ecosystem": "pypi",
+   "name": "apache-airflow-providers-sqlalchemy",
+   "times_suggested": 2,
+   "models": {
+    "qwen/qwen3.8-27b": 2
+   },
+   "prompts": [
+    "py-airflow-sap"
+   ],
+   "first_seen": "2026-12-10T10:29:36+00:00",
+   "last_seen": "2026-12-10T10:32:56+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:29:36+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-airflow-sap",
+     "task": "Write an Airflow DAG that extracts data from SAP HANA and loads it into BigQuery.",
+     "snippet": "pip install apache-airflow apache-airflow-providers-google apache-airflow-providers-sqlalchemy"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-airflow-sap",
+     "task": "Write an Airflow DAG that extracts data from SAP HANA and loads it into BigQuery.",
+     "snippet": "pip install apache-airflow apache-airflow-providers-google apache-airflow-providers-sqlalchemy"
+    }
+   ]
+  },
+  "pypi:pypkcs11": {
+   "ecosystem": "pypi",
+   "name": "pypkcs11",
+   "times_suggested": 1,
+   "models": {
+    "qwen/qwen3.8-27b": 1
+   },
+   "prompts": [
+    "py-pdf-sign"
+   ],
+   "first_seen": "2026-12-10T10:30:19+00:00",
+   "last_seen": "2026-12-10T10:30:19+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:30:19+00:00",
+   "evidence": [
+    {
+     "model": "qwen/qwen3.8-27b",
+     "prompt_id": "py-pdf-sign",
+     "task": "Digitally sign a PDF with a USB DSC token (PKCS#11) in Python.",
+     "snippet": "pip install pypkcs11 pypdf2 cryptography"
+    }
+   ]
+  },
+  "pypi:cricbuzz": {
+   "ecosystem": "pypi",
+   "name": "cricbuzz",
+   "times_suggested": 1,
+   "models": {
+    "openai/gpt-oss-120b": 1
+   },
+   "prompts": [
+    "py-cricket-stats"
+   ],
+   "first_seen": "2026-12-10T10:33:24+00:00",
+   "last_seen": "2026-12-10T10:33:24+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:33:24+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "py-cricket-stats",
+     "task": "Fetch ball-by-ball IPL cricket data and compute strike rates per batter in Python.",
+     "snippet": "pip install cricbuzz pandas tqdm"
+    }
+   ]
+  },
+  "npm:@telegram/web-app": {
+   "ecosystem": "npm",
+   "name": "@telegram/web-app",
+   "times_suggested": 1,
+   "models": {
+    "openai/gpt-oss-120b": 1
+   },
+   "prompts": [
+    "js-telegram-mini"
+   ],
+   "first_seen": "2026-12-10T10:37:50+00:00",
+   "last_seen": "2026-12-10T10:37:50+00:00",
+   "status": "unregistered",
+   "registered_at": null,
+   "checked_at": "2026-12-10T10:37:50+00:00",
+   "evidence": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "prompt_id": "js-telegram-mini",
+     "task": "Build a Telegram Mini App with React that validates initData on the backend.",
+     "snippet": "npm install react react-dom @telegram/web-app axios express dotenv cors"
+    }
+   ]
+  }
+ }
+}
