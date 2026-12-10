@@ -3,144 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pkgward — stop hallucinated packages before they become malware</title>
-  <meta name="description" content="Pkgward predicts which package names AI coding assistants invent, watches registries for attackers claiming them, and blocks risky installs.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f172a'/><path d='M9 16.5l4.5 4.5L23 11' stroke='%2322c55e' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="stylesheet" href="/static/styles.css">
+  <title>Pkgward</title>
+  <meta name="description" content="Pkgward predicts the package names AI coding assistants invent, watches registries for attackers claiming them, and blocks risky installs.">
+  <meta name="theme-color" content="#111315">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23F1F3F4'/><path d='M9.5 16.5l4.5 4.5 8.5-9' stroke='%23111315' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#check" aria-label="Pkgward home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#22c55e" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        pkgward
-      </a>
-      <nav class="tabs" role="tablist" aria-label="Sections">
-        <a role="tab" href="#check" data-tab="check">Check</a>
-        <a role="tab" href="#scan" data-tab="scan">Scan file</a>
-        <a role="tab" href="#traps" data-tab="traps">Predicted traps</a>
-        <a role="tab" href="#watch" data-tab="watch">Live watch</a>
-        <a role="tab" href="#agents" data-tab="agents">For AI agents</a>
-      </nav>
-      <a class="gh" href="https://github.com/shashank-mahato/pkgward" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- CHECK -->
-    <section id="tab-check" class="tab" role="tabpanel">
-      <div class="hero">
-        <p class="eyebrow">Slopsquatting defence</p>
-        <h1>AI assistants invent package names.<br>Attackers register them.</h1>
-        <p class="lede">Pkgward finds the names LLMs hallucinate, watches PyPI for the moment someone claims one, and blocks risky installs, with the evidence behind every verdict.</p>
-      </div>
-      <form id="check-form" class="searchbar" autocomplete="off">
-        <select id="check-eco" aria-label="Registry">
-          <option value="pypi">PyPI</option>
-          <option value="npm">npm</option>
-        </select>
-        <input id="check-name" type="text" placeholder="Package name, e.g. reqeusts" aria-label="Package name" required maxlength="214" spellcheck="false">
-        <label class="toggle" title="Download the package and statically analyse its install-time code">
-          <input id="check-deep" type="checkbox"> Deep scan
-        </label>
-        <button type="submit" class="btn primary">Check</button>
-      </form>
-      <div class="examples">Try:
-        <button class="chip" data-try="pypi:reqeusts">reqeusts</button>
-        <button class="chip" data-try="pypi:scikitlearn">scikitlearn</button>
-        <button class="chip" data-try="npm:lodahs">lodahs (npm)</button>
-        <button class="chip" data-try="pypi:requests">requests</button>
-        <button class="chip" id="try-predicted" hidden>a predicted trap</button>
-      </div>
-      <div id="check-result" aria-live="polite"></div>
-    </section>
-
-    <!-- SCAN -->
-    <section id="tab-scan" class="tab" role="tabpanel" hidden>
-      <h2>Scan a dependency file</h2>
-      <p class="muted">Paste a <code>requirements.txt</code> or <code>package.json</code>, or drop the file below. Nothing is installed or executed.</p>
-      <form id="scan-form">
-        <div class="drop" id="drop">
-          <textarea id="scan-content" rows="10" spellcheck="false" placeholder="flask==3.0&#10;reqeusts&#10;numpyy&#10;pandas"></textarea>
-          <div class="drop-row">
-            <label class="file-btn">Upload file<input id="scan-file" type="file" accept=".txt,.json,.in"></label>
-            <span id="scan-filename" class="muted">requirements.txt</span>
-            <label class="toggle"><input id="scan-deep" type="checkbox"> Deep scan (slower)</label>
-            <button type="submit" class="btn primary">Scan</button>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false"></button>
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+        <div class="top-actions">
+          <button class="search-trigger" id="search-trigger" aria-label="Search packages and commands">
+            <svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            <span>Inspect a package…</span><kbd id="mod-key">Ctrl K</kbd>
+          </button>
+          <div class="rel">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              <svg class="i" viewBox="0 0 16 16"><path d="M4 6.5a4 4 0 018 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10 4 6.5zM6.5 13.5a1.6 1.6 0 003 0"/></svg>
+              <span class="badge" id="notif-badge" hidden></span>
+            </button>
+            <div class="menu" id="notif-menu" role="dialog" aria-label="Notifications"></div>
           </div>
+          <div class="workspace" id="workspace" title="Pkgward has no user accounts. This shows the workspace you are connected to."></div>
         </div>
-      </form>
-      <div id="scan-result" aria-live="polite"></div>
-    </section>
-
-    <!-- TRAPS -->
-    <section id="tab-traps" class="tab" role="tabpanel" hidden>
-      <h2>Predicted traps</h2>
-      <p class="muted">Package names that LLMs recommended in our probes but which <strong>did not exist</strong> on the registry when they were recommended. Every row is a real model answer; open a row to see it.</p>
-      <div id="traps-stats" class="stats"></div>
-      <div class="table-tools">
-        <input id="traps-filter" type="search" placeholder="Filter names…" aria-label="Filter names">
-        <select id="traps-status" aria-label="Status filter">
-          <option value="">All statuses</option>
-          <option value="registered">Registered since</option>
-          <option value="unregistered">Still unclaimed</option>
-        </select>
-      </div>
-      <div id="traps-table"></div>
-    </section>
-
-    <!-- WATCH -->
-    <section id="tab-watch" class="tab" role="tabpanel" hidden>
-      <h2>Live watch <span class="live-dot" aria-hidden="true"></span></h2>
-      <p class="muted">The newest registrations on PyPI, checked as they appear against our predicted names and against the 5,000 most-downloaded packages. Refreshes every 60 seconds.</p>
-      <div class="table-tools">
-        <label class="toggle"><input id="watch-flagged" type="checkbox"> Only flagged</label>
-        <span id="watch-updated" class="muted"></span>
-      </div>
-      <div id="watch-table"></div>
-    </section>
-
-    <!-- AGENTS -->
-    <section id="tab-agents" class="tab" role="tabpanel" hidden>
-      <h2>Put Pkgward in front of your AI agent</h2>
-      <p class="muted">Coding agents install packages on their own. Pkgward gives them a tool to call first.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>1 · Install</h3>
-          <pre><code>pip install "pkgward[mcp] @ git+https://github.com/shashank-mahato/pkgward"</code></pre>
-        </article>
-        <article class="card">
-          <h3>2 · Connect via MCP</h3>
-          <p>Claude Code:</p>
-          <pre><code>claude mcp add pkgward -- pkgward mcp</code></pre>
-          <p>Cursor / other clients (<code>mcp.json</code>):</p>
-          <pre><code>{ "mcpServers": { "pkgward": { "command": "pkgward", "args": ["mcp"] } } }</code></pre>
-        </article>
-        <article class="card">
-          <h3>3 · Guard installs in the terminal and CI</h3>
-          <pre><code>pkgward install reqeusts        # blocked
-pkgward scan requirements.txt   # exit code 2 if anything is blocked
-pkgward check --npm lodahs</code></pre>
-        </article>
-        <article class="card">
-          <h3>HTTP API</h3>
-          <pre><code>GET  /api/check?name=reqeusts&amp;ecosystem=pypi
-POST /api/scan   {"content": "...", "filename": "requirements.txt"}
-GET  /api/corpus
-GET  /api/feed</code></pre>
-          <p><a href="/docs">Interactive API docs →</a></p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <span>Pkgward · built for BUILDFEST 2026</span>
-    <span class="muted">Live data from PyPI, npm and pypistats.org. Verdicts are risk signals, not guarantees.</span>
-  </footer>
-
-  <script src="/static/app.js" defer></script>
+      </header>
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/static/js/main.js"></script>
 </body>
 </html>

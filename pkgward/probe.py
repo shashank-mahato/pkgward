@@ -15,6 +15,7 @@ from typing import Any, Callable
 
 import httpx
 
+from . import activity
 from . import corpus as corpus_mod
 from .config import DATA_DIR, LLMConfig, USER_AGENT, llm_config
 from .names import extract_install_commands, normalize
@@ -57,7 +58,7 @@ async def chat(client: httpx.AsyncClient, cfg: LLMConfig, model: str, user: str,
         "model": model,
         "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
         "temperature": temperature,
-        "max_tokens": 600,
+        "max_tokens": 1500,
     }
     for attempt in range(5):
         try:
@@ -187,4 +188,6 @@ async def run_probe(
     run["finished_at"] = corpus_mod.now_iso()
     corpus["runs"].append(run)
     corpus_mod.save(corpus, corpus_path)
+    activity.record("probe", "system", headline=f"Probed {len(models)} model(s): {run['responses']} answers, {run['hallucinated']} hallucinated names, {len(new_names)} new",
+                    detail={k: run[k] for k in ("id", "provider", "models", "prompts", "samples", "responses", "errors", "names_extracted", "hallucinated")} | {"new": len(new_names)})
     return ProbeResult(run, new_names)

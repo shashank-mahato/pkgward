@@ -21,7 +21,7 @@ WEB_DIR = PACKAGE_DIR / "web"
 LLM_PRESETS: dict[str, dict[str, object]] = {
     "groq": {
         "base_url": "https://api.groq.com/openai/v1",
-        "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+        "models": ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"],
     },
     "gemini": {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -73,3 +73,15 @@ def corpus_path() -> Path:
 
 
 USER_AGENT = "pkgward/0.1 (+https://github.com/shashank-mahato/pkgward)"
+
+
+def data_dir() -> Path:
+    """Writable directory for the activity log and settings.
+
+    Defaults to ~/.pkgward. Set PKGWARD_DATA_DIR on hosts with a read-only home (e.g. /tmp on serverless)."""
+    custom = os.getenv("PKGWARD_DATA_DIR", "").strip()
+    if custom:
+        return Path(custom)
+    if os.getenv("VERCEL"):
+        return Path("/tmp/pkgward")
+    return Path.home() / ".pkgward"

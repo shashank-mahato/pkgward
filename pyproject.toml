@@ -28,7 +28,7 @@ pkgward = "pkgward.cli:main"
 include = ["pkgward*"]
 
 [tool.setuptools.package-data]
-pkgward = ["data/*.json", "web/*"]
+pkgward = ["data/*.json", "web/*.html", "web/css/*", "web/js/*.js", "web/js/pages/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -37,6 +37,7 @@ class PackageInfo:
     downloads_period: str = ""
     install_scripts: dict[str, str] = field(default_factory=dict)  # npm lifecycle scripts
     sdist_url: str | None = None
+    releases: list[dict[str, Any]] = field(default_factory=list)  # newest first: version, date, publisher (npm only)
     fetched_at: float = field(default_factory=time.time)
 
     def to_dict(self) -> dict[str, Any]:
@@ -130,10 +131,16 @@ async def pypi_info(name: str, client: httpx.AsyncClient | None = None, *, with_
         meta = data.get("info", {}) or {}
         uploads: list[str] = []
         live_releases = 0
-        for files in (data.get("releases") or {}).values():
+        timeline: list[dict[str, Any]] = []
+        for ver, files in (data.get("releases") or {}).items():
             if files:
                 live_releases += 1
-                uploads.extend(f.get("upload_time_iso_8601") or f.get("upload_time") or "" for f in files)
+                times = [f.get("upload_time_iso_8601") or f.get("upload_time") or "" for f in files]
+                uploads.extend(times)
+                first_t = min((t for t in times if t), default="")
+                if first_t:
+                    timeline.append({"version": ver, "date": first_t, "yanked": all(f.get("yanked") for f in files)})
+        timeline.sort(key=lambda r: r["date"], reverse=True)
         uploads = sorted(u for u in uploads if u)
         if not uploads:  # `releases` may be absent in future API versions
             uploads = sorted(f.get("upload_time_iso_8601", "") for f in data.get("urls", []) if f.get("upload_time_iso_8601"))
@@ -156,6 +163,7 @@ async def pypi_info(name: str, client: httpx.AsyncClient | None = None, *, with_
             repository_url=_pick_repo(project_urls, homepage),
             homepage=homepage,
             sdist_url=sdist,
+            releases=timeline[:20],
         )
         if with_downloads:
             try:
@@ -198,6 +206,11 @@ async def npm_info(name: str, client: httpx.AsyncClient | None = None, *, with_d
         repo = data.get("repository") or latest_meta.get("repository")
         repo_url = repo.get("url") if isinstance(repo, dict) else (repo if isinstance(repo, str) else None)
         release_times = sorted(v for k, v in times.items() if k not in ("created", "modified"))
+        timeline = []
+        for ver, meta_v in versions.items():
+            pub = meta_v.get("_npmUser") if isinstance(meta_v, dict) else None
+            timeline.append({"version": ver, "date": times.get(ver, ""), "publisher": pub.get("name") if isinstance(pub, dict) else None})
+        timeline = sorted((t for t in timeline if t["date"]), key=lambda r: r["date"], reverse=True)[:20]
         info = PackageInfo(
             ecosystem=NPM,
             name=data.get("name") or name,
@@ -211,6 +224,7 @@ async def npm_info(name: str, client: httpx.AsyncClient | None = None, *, with_d
             repository_url=repo_url,
             homepage=data.get("homepage"),
             install_scripts=scripts,
+            releases=timeline,
         )
         if with_downloads:
             try:

@@ -19,9 +19,6 @@ from .registry import PackageInfo, RegistryError, lookup, make_client
 from .similarity import Lookalike, find_lookalike, popularity_rank
 from .static_scan import StaticReport, scan
 
-BLOCK_AT = 60
-WARN_AT = 30
-
 _PLACEHOLDER = re.compile(r"\b(placeholder|no functionality|reserved (?:name|for)|name reservation|coming soon|security holding package|dummy package)\b", re.I)
 
 
@@ -132,6 +129,10 @@ def score_signals(
     if _PLACEHOLDER.search(info.summary or ""):
         sig.append(Signal("placeholder", "Placeholder / name-reservation package", f"Description reads: \"{info.summary[:120]}\" — typical of squatted names.", 20))
 
+    pubs = [r.get("publisher") for r in info.releases if r.get("publisher")]
+    if len(pubs) >= 3 and pubs[0] not in pubs[1:]:
+        sig.append(Signal("new-publisher", "Latest release by a new publisher", f"Version {info.releases[0]['version']} was published by '{pubs[0]}', who published none of the previous {len(pubs) - 1} releases shown (possible account takeover or hand-over).", 15))
+
     if info.release_count == 1:
         sig.append(Signal("single-release", "Only one release", "A single version has ever been published.", 8))
 
@@ -159,7 +160,10 @@ def score_signals(
 
 
 def _verdict(score: int) -> str:
-    return "block" if score >= BLOCK_AT else "warn" if score >= WARN_AT else "allow"
+    from .settings import load as load_settings
+
+    pol = load_settings()
+    return "block" if score >= pol["block_at"] else "warn" if score >= pol["warn_at"] else "allow"
 
 
 async def assess(
@@ -204,7 +208,7 @@ async def assess(
             score = max(0, min(100, sum(s.weight for s in signals)))
             top = max((s for s in signals if s.weight > 0), key=lambda s: s.weight, default=None)
             headline = {"block": "High risk", "warn": "Review before installing", "allow": "No major risk signals"}[_verdict(score)]
-            if top and score >= WARN_AT:
+            if top and _verdict(score) != "allow":
                 headline += f": {top.label.lower()}"
 
         return Assessment(

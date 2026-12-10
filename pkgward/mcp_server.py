@@ -16,6 +16,7 @@ except ImportError:  # mcp 1.x
     except ImportError as exc:  # pragma: no cover
         raise SystemExit("The MCP server needs the optional dependency: pip install 'pkgward[mcp]'") from exc
 
+from . import activity
 from .names import parse_dependency_file
 from .scoring import assess, assess_many
 
@@ -49,7 +50,9 @@ def _summary(a) -> dict[str, Any]:
 async def check_package(name: str, ecosystem: str = "pypi", deep: bool = False) -> dict[str, Any]:
     """Check whether a package is safe to install. ecosystem is 'pypi' or 'npm'.
     deep=True also downloads and statically scans the package's install-time code (slower)."""
-    return _summary(await assess(name, ecosystem, deep=deep))
+    a = await assess(name, ecosystem, deep=deep)
+    activity.record_assessments([a], source="agent")
+    return _summary(a)
 
 
 @mcp.tool()
@@ -57,6 +60,7 @@ async def scan_dependencies(content: str, filename: str = "requirements.txt") ->
     """Check every dependency in the text of a requirements.txt or package.json file."""
     deps = parse_dependency_file(content, filename)
     results = await assess_many([(d.name, d.ecosystem) for d in deps])
+    activity.record_assessments(results, source="agent", context={"file": filename})
     return {
         "total": len(results),
         "blocked": [_summary(r) for r in results if r.verdict == "block"],

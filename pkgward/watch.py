@@ -15,6 +15,7 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import Any, Callable
 
+from . import activity
 from . import corpus as corpus_mod
 from .names import PYPI, normalize
 from .registry import RegistryError, lookup, make_client
@@ -66,6 +67,12 @@ async def check_registrations(corpus_path=None, *, concurrency: int = 6, on_prog
         await asyncio.gather(*(one(e) for e in entries.values()))
 
     corpus_mod.save(corpus, corpus_path)
+    activity.record("watch", "system", headline=f"Re-checked {len(entries)} predicted names: {len(newly)} newly registered",
+                    detail={"checked": len(entries), "newly_registered": len(newly), "errors": errors})
+    for e in newly:
+        activity.record("alert", "system", ecosystem=e["ecosystem"], package=e["name"], verdict="block" if e.get("registered_after_prediction") else "warn",
+                        headline=("Predicted name registered after we first saw it hallucinated" if e.get("registered_after_prediction") else "Predicted name is registered"),
+                        detail={"registered_at": e.get("registered_at"), "first_seen": e.get("first_seen"), "registered_by": e.get("registered_by")})
     return {"checked": len(entries), "newly_registered": newly, "errors": errors}
 
 

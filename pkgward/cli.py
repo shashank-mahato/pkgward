@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from . import activity
 from . import corpus as corpus_mod
 from .names import NPM, PYPI, parse_dependency_file
 
@@ -50,11 +51,21 @@ def _exit_code(results) -> int:
     return 0
 
 
+def _record_scan(source: str, filename: str, results) -> None:
+    counts = {v: sum(1 for r in results if r.verdict == v) for v in ("block", "warn", "allow", "error")}
+    worst = max(results, key=lambda r: r.score, default=None)
+    activity.record("scan", source, verdict="block" if counts["block"] else "warn" if counts["warn"] or counts["error"] else "allow",
+                    score=worst.score if worst else 0, package=filename,
+                    headline=f"Scanned {filename}: {len(results)} dependencies, {counts['block']} blocked, {counts['warn']} to review",
+                    detail={"counts": counts, "file": filename})
+
+
 def cmd_check(args) -> int:
     from .scoring import assess_many
 
     eco = NPM if args.npm else PYPI
     results = asyncio.run(assess_many([(n, eco) for n in args.names], deep=args.deep))
+    activity.record_assessments(results, source="cli")
     if args.json:
         print(json.dumps([r.to_dict() for r in results], indent=2))
     else:
@@ -76,6 +87,8 @@ def cmd_scan(args) -> int:
         print("No dependencies found.")
         return 0
     results = asyncio.run(assess_many([(d.name, d.ecosystem) for d in deps], deep=args.deep))
+    activity.record_assessments(results, source="cli", context={"file": path.name})
+    _record_scan("cli", path.name, results)
     if args.json:
         print(json.dumps([r.to_dict() for r in results], indent=2))
         return _exit_code(results)
@@ -95,6 +108,12 @@ def cmd_install(args) -> int:
     for r in results:
         print_assessment(r, verbose=r.verdict != "allow")
     blocked = [r for r in results if r.verdict in ("block", "error")]
+    activity.record_assessments(results, source="cli")
+    for r in results:
+        stopped = r.verdict in ("block", "error") and not args.force
+        activity.record("install", "cli", ecosystem=r.ecosystem, package=r.name, verdict="block" if stopped else "allow",
+                        score=r.score, headline=("Install stopped: " if stopped else "Install allowed: ") + r.headline,
+                        detail={"forced": bool(args.force and r.verdict in ("block", "error")), "assessed_verdict": r.verdict})
     if blocked and not args.force:
         print(c("block", f"\nInstall aborted: {len(blocked)} package(s) blocked or unverifiable. Use --force to override."))
         return 2
