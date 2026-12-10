@@ -18,6 +18,7 @@ from typing import Any, Callable
 from . import corpus as corpus_mod
 from .names import PYPI, normalize
 from .registry import RegistryError, lookup, make_client
+from .scoring import _PLACEHOLDER
 from .similarity import find_lookalike
 
 PYPI_NEW_FEED = "https://pypi.org/rss/packages.xml"
@@ -108,6 +109,8 @@ async def live_feed(corpus: dict[str, Any] | None = None, *, ttl: int = 120) -> 
             flags.append("predicted-name")
         if la:
             flags.append(f"lookalike:{la.target}")
+        if _PLACEHOLDER.search(item["summary"] or ""):
+            flags.append("placeholder")
         out.append({**item, "normalized": normalize(name, PYPI), "flags": flags,
                     "corpus": match.entry if match else None,
                     "lookalike": {"target": la.target, "rank": la.rank, "technique": la.technique} if la else None})

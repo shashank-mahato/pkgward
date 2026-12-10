@@ -6,6 +6,7 @@ with evidence, so a user can see exactly why a package was blocked.
 from __future__ import annotations
 
 import asyncio
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any
@@ -20,6 +21,8 @@ from .static_scan import StaticReport, scan
 
 BLOCK_AT = 60
 WARN_AT = 30
+
+_PLACEHOLDER = re.compile(r"\b(placeholder|no functionality|reserved (?:name|for)|name reservation|coming soon|security holding package|dummy package)\b", re.I)
 
 
 @dataclass
@@ -125,6 +128,9 @@ def score_signals(
             sig.append(Signal("young", "Less than 6 months old", f"First release {age:.0f} days ago.", 5))
         elif age > 730 and (info.downloads or 0) > 100_000:
             sig.append(Signal("established", "Established package", f"{age / 365:.1f} years old with {_fmt_int(info.downloads)} downloads ({info.downloads_period}).", -20))
+
+    if _PLACEHOLDER.search(info.summary or ""):
+        sig.append(Signal("placeholder", "Placeholder / name-reservation package", f"Description reads: \"{info.summary[:120]}\" — typical of squatted names.", 20))
 
     if info.release_count == 1:
         sig.append(Signal("single-release", "Only one release", "A single version has ever been published.", 8))

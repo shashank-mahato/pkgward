@@ -27,3 +27,6 @@ Thumbs.db
 
 # Deployment
 .vercel
+
+# Local tooling
+.claude/
